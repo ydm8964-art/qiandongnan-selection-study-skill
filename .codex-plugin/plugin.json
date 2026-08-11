@@ -1,0 +1,29 @@
+{
+  "name": "qiandongnan-selection-study-skill",
+  "version": "0.2.0",
+  "description": "黔东南州州级事业单位遴选《综合知识》复习与时政训练插件",
+  "author": {
+    "name": "ydm8964-art",
+    "url": "https://github.com/ydm8964-art"
+  },
+  "homepage": "https://github.com/ydm8964-art/qiandongnan-selection-study-skill",
+  "repository": "https://github.com/ydm8964-art/qiandongnan-selection-study-skill",
+  "license": "MIT",
+  "keywords": [
+    "codex-skill",
+    "qiandongnan",
+    "guizhou",
+    "exam-preparation",
+    "current-affairs"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "黔东南州事业单位遴选复习",
+    "shortDescription": "每日时政、专项练习、周测与真题巡检",
+    "longDescription": "面向黔东南州州级事业单位公开遴选《综合知识》，提供四级时政采集、工作日选择题、周六完整卷、周日真题巡检、批改和间隔复习。",
+    "developerName": "ydm8964-art",
+    "category": "Productivity",
+    "capabilities": [],
+    "defaultPrompt": "使用黔东南州事业单位遴选复习 Skill 开始今天的学习。"
+  }
+}
