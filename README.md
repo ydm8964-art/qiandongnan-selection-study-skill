@@ -1,0 +1,64 @@
+# 黔东南州事业单位遴选《综合知识》复习 Skill
+
+面向备考贵州省黔东南州州级/州直属事业单位公开遴选《综合知识》的 Codex Skill。它可以按星期生成训练、收集中央—贵州省—黔东南州—凯里市四级时政、每周巡检历年真题变化，并在用户作答后记录错题和调整训练权重。
+
+## 核心能力
+
+- 周一至周五生成带答案与逐题解析的针对性选择题；
+- 周六生成30道单选、10道多选、材料归纳与措施、议论写作、公文写作完整训练卷；
+- 按可靠真题证据安排判断题、短论述、讲话稿等变式训练；
+- 每日检索四级官方时政，提炼考点并生成预测题；
+- 每周增量检索历年真题，按A—D级标注证据可信度；
+- 从州级机关综合管理视角训练，狭义基层治理原则上不超过客观题总量5%；
+- 支持批改、错因分类和1/3/7/14天间隔复习。
+
+本 Skill 只生成备考材料，不代表黔东南州官方考试大纲或命题意见。下一年度正式公告发布后，以官方公告和岗位附件为准。
+
+## 安装
+
+在装有 Codex Skill Installer 的环境中运行：
+
+```bash
+python3 "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-installer/scripts/install-skill-from-github.py" \
+  --repo ydm8964-art/qiandongnan-selection-study-skill \
+  --path skills/qiandongnan-selection-study
+```
+
+也可以在 Codex 中直接提出：
+
+> 从 GitHub 仓库 `ydm8964-art/qiandongnan-selection-study-skill` 的 `skills/qiandongnan-selection-study` 路径安装 Skill。
+
+安装完成后，在下一轮对话中调用：
+
+> 使用 `$qiandongnan-selection-study` 开始今天的复习。
+
+## 定时学习
+
+安装 Skill 不会自动创建定时任务。需要每日发送时，请明确提出：
+
+> 每天北京时间9:30使用 `$qiandongnan-selection-study` 发送完整时政学习和当天训练，周日增加真题巡检。
+
+支持自动任务的 Codex 环境会按 Skill 内的配置规范创建或更新任务；不支持自动任务的环境仍可手动调用。
+
+## 仓库结构
+
+```text
+skills/qiandongnan-selection-study/
+├── SKILL.md
+├── agents/openai.yaml
+├── references/
+│   ├── automation-setup.md
+│   ├── daily-current-affairs.md
+│   ├── exam-profile.md
+│   └── historical-paper-monitor.md
+└── state/
+    ├── current-affairs-index.md
+    ├── historical-paper-index.md
+    └── progress.md
+```
+
+`state/` 中只提供初始化状态。安装后的 Agent 会根据使用记录更新本地副本；请勿把包含个人答题记录的状态文件直接提交到公共仓库。
+
+## 许可
+
+[MIT License](LICENSE)
