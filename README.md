@@ -20,6 +20,9 @@
 - 支持“检查复习系统”只读检查状态、自动任务、重复题和待纠错事项。
 - 使用工作区独立状态目录，更新或重装 Skill 不覆盖个人进度；
 - 采用四周“覆盖—辨析—迁移—仿真”循环，避免每日训练随机漂移。
+- 区分“已出题”和“已作答”，防止未完成题目污染正确率与覆盖率。
+- 支持同日重复任务幂等处理、采集游标保护和连续失败预警。
+- 内置只读校验脚本，可检查技能结构、状态缺失、重复题目ID和重复时政链接。
 
 本 Skill 只生成备考材料，不代表黔东南州官方考试大纲或命题意见。下一年度正式公告发布后，以官方公告和岗位附件为准。
 
@@ -56,6 +59,7 @@ python3 "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-installer/scripts/inst
 skills/qiandongnan-selection-study/
 ├── SKILL.md
 ├── agents/openai.yaml
+├── scripts/validate_skill.py
 ├── references/
 │   ├── automation-setup.md
 │   ├── coverage-and-review.md
