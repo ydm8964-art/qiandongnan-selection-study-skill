@@ -1,6 +1,6 @@
 {
   "name": "qiandongnan-selection-study-skill",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "黔东南州州级事业单位遴选《综合知识》复习与时政训练插件",
   "author": {
     "name": "ydm8964-art",
@@ -19,8 +19,8 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "黔东南州事业单位遴选复习",
-    "shortDescription": "每日时政、专项练习、纠错评分与真题巡检",
-    "longDescription": "面向黔东南州州级事业单位公开遴选《综合知识》，提供四级时政采集、工作日选择题、周六完整卷、周日真题巡检、统一评分、题目纠错和周期复盘。",
+    "shortDescription": "每日客观题、多渠道真题巡检与自适应复习",
+    "longDescription": "面向黔东南州州级事业单位公开遴选《综合知识》，提供四级时政采集、每日题型蓝图、周六完整卷、机构/文库/公开网盘多渠道真题巡检、统一评分、题目纠错和周期复盘。",
     "developerName": "ydm8964-art",
     "category": "Productivity",
     "capabilities": [],

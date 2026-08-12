@@ -14,6 +14,7 @@ REQUIRED_REFERENCES = {
     "automation-setup.md",
     "coverage-and-review.md",
     "daily-current-affairs.md",
+    "daily-question-blueprint.md",
     "exam-profile.md",
     "grading-and-corrections.md",
     "historical-paper-monitor.md",
