@@ -1,4 +1,4 @@
 interface:
   display_name: "黔东南州事业单位遴选复习"
-  short_description: "每日时政、每周真题巡检、专项训练与周测一体化备考"
-  default_prompt: "使用 $qiandongnan-selection-study 生成今天的时政学习和《综合知识》训练，并按周巡检历年真题变化。"
+  short_description: "每日时政、真题巡检、统一评分与自适应复习"
+  default_prompt: "使用 $qiandongnan-selection-study 生成今天的时政和《综合知识》训练，并按目标年度、覆盖矩阵与错题记录自适应安排。"
