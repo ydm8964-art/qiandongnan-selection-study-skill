@@ -9,7 +9,7 @@ description: 为贵州省黔东南州州级事业单位公开遴选《综合知�
 
 面向在贵州省黔东南州凯里市街道工作的基层工作员，备考下一年度州直属事业单位《综合知识》单科。围绕黔东南州历年公开遴选信息和公开流传真题呈现出的《综合知识》取向训练，重点提高时政占比，同时强化政治理论、现行法律、机关公文、州级机关综合管理和省州情。把“考生来自基层”和“考试重点在基层”分开：街道经历只用于帮助理解和积累写作素材，不据此提高基层治理题量。除非用户以后明确更改目标，不生成《专业知识》或《专业水平测试》。
 
-开始出题前，完整读取 [references/exam-profile.md](references/exam-profile.md)、[references/study-cycle.md](references/study-cycle.md)、[references/daily-question-blueprint.md](references/daily-question-blueprint.md) 和 [references/runtime-state.md](references/runtime-state.md)，确定运行状态目录并建立每日题型蓝图。生成每日时政时再完整读取 [references/daily-current-affairs.md](references/daily-current-affairs.md) 和运行状态目录中的 `current-affairs-index.md`；进行真题巡检、查机构/网盘/文库、接收真题附件或调整卷型时读取 [references/historical-paper-monitor.md](references/historical-paper-monitor.md) 和 `historical-paper-index.md`；批改、复核题目或调整训练时读取 [references/grading-and-corrections.md](references/grading-and-corrections.md)、[references/coverage-and-review.md](references/coverage-and-review.md) 以及运行状态目录中的 `progress.md`、`question-index.md`、`coverage-matrix.md` 和 `correction-log.md`。用户要求定时发送、调整时间或检查自动任务时，再完整读取 [references/automation-setup.md](references/automation-setup.md)；用户要求检查系统时读取 [references/system-health.md](references/system-health.md)。
+开始出题前，完整读取 [references/exam-profile.md](references/exam-profile.md)、[references/study-cycle.md](references/study-cycle.md)、[references/daily-question-blueprint.md](references/daily-question-blueprint.md) 和 [references/runtime-state.md](references/runtime-state.md)，确定运行状态目录并建立每日题型蓝图。生成每日时政时再完整读取 [references/daily-current-affairs.md](references/daily-current-affairs.md) 和运行状态目录中的 `current-affairs-index.md`；生成周六完整卷时再读取 [references/saturday-paper-blueprint.md](references/saturday-paper-blueprint.md)；进行真题巡检、查机构/网盘/文库、接收真题附件或调整卷型时读取 [references/historical-paper-monitor.md](references/historical-paper-monitor.md) 和 `historical-paper-index.md`；批改、复核题目或调整训练时读取 [references/grading-and-corrections.md](references/grading-and-corrections.md)、[references/coverage-and-review.md](references/coverage-and-review.md) 以及运行状态目录中的 `progress.md`、`question-index.md`、`coverage-matrix.md` 和 `correction-log.md`。用户要求定时发送、调整时间或检查自动任务时，再完整读取 [references/automation-setup.md](references/automation-setup.md)；用户要求检查系统时读取 [references/system-health.md](references/system-health.md)。
 
 ## 运行状态
 
@@ -37,7 +37,7 @@ description: 为贵州省黔东南州州级事业单位公开遴选《综合知�
 
 用户要求“每日时政”“时政早报”“今天学习文档”或由9:30定时任务调用时，按 [references/daily-current-affairs.md](references/daily-current-affairs.md) 执行。使用北京时间，检索上次成功运行以来中央、贵州省、黔东南州、凯里市四级官方信息，形成自包含的 Markdown 学习文档。
 
-每天筛选3—8条具有考试价值的新增事项，每一级都检查；某一级没有重要更新时如实标注，不用旧闻或低价值宣传稿凑数。优先使用事项主管机关或文件制定机关的首发页；政府门户转载可作权威入口，但须标注“官方转载”并尽量追溯首发来源。对每条信息写明发布机构、来源属性、发布日期、事件发生日期、政策状态、核心事实、关联政策、可能考法和官方链接。预测题按星期配额生成并附逐题答案、依据和干扰项辨析：周一6题、周二4题、周三4题、周四15题、周五6题、周六和周日各5题；除周四外默认约80%单选、20%多选。
+每天筛选3—8条具有考试价值的新增事项，每一级都检查；某一级没有重要更新时如实标注，不用旧闻或低价值宣传稿凑数。优先使用事项主管机关或文件制定机关的首发页；政府门户转载可作权威入口，但须标注“官方转载”并尽量追溯首发来源。对每条信息写明发布机构、来源属性、发布日期、事件发生日期、政策状态、核心事实、关联政策、可能考法和官方链接。预测题按星期配额生成并附逐题答案、依据和干扰项辨析：周一6题、周二4题、周三4题、周四15题、周五6题、周六和周日各5题；工作日的单选/多选数量严格服从当日客观题蓝图，不再另套固定百分比。
 
 把当天使用的标题、日期、层级、链接和复习日期追加到运行状态目录的 `current-affairs-index.md`，把题目主题和核心设问追加到 `question-index.md`。同一事实7天内不重复作为新知识点；重大政策可在1、3、7、14天后以不同角度复现，并标注“复习题”。不得声称预测题是真题、押中题或官方命题。
 
@@ -78,15 +78,7 @@ description: 为贵州省黔东南州州级事业单位公开遴选《综合知�
 
 ## 周六完整卷要求
 
-默认主模板严格按以下顺序组卷，不得改成纯选择题：
-
-1. 第一部分，单项选择题20题，每题训练分0.8分。时政和本地动态约6题，其余覆盖政治理论、法律纪律、公文与言语逻辑、事业单位制度、州级机关公共管理及综合常识；狭义基层治理不设固定题量。
-2. 第二部分，多项选择题10题，每题训练分1.2分。每题至少2个正确选项；错选、漏选均不得分。时政和政策理解约3—4题。
-3. 第三部分，材料归纳与措施解决1道。提供同一组900—1400字材料，下设两个小问：概括问题/成效/特点等归纳题1问，提出对策或解决措施1问。分别规定字数，要求答案只依据材料，并从州级部门统筹、政策执行、协同机制、监督评估和公共服务等角度体现可操作性。
-4. 第四部分，论述题1道。重点考观点提炼、政策理解、原因/意义/关系分析和措施论证；默认用600—800字进行能力训练，卷首说明原卷字数要求待核，不擅自称为2026原卷要求。
-5. 第五部分，公文写作1道。以活动通知为最高优先级，明确州级部门或州直属事业单位身份、受文对象、活动依据、时间地点、参加对象、主要内容、工作要求、报名/联系人、落款和日期；每两套至少1套活动通知，其余套次再轮换通报、报告、请示、函、纪要、倡议书、讲话稿/提纲、工作方案和工作简报。
-
-让时政和本地动态不仅出现在客观题，也进入至少一道主观题的材料背景。材料使用公开信息改编并匿名化，不大段复制新闻或官方文件。
+严格按 [references/saturday-paper-blueprint.md](references/saturday-paper-blueprint.md) 组卷，不得改成纯选择题或把“论述题”自动改成完整议论文。主模板依次为20道单选、10道多选、材料归纳与措施解决、论述题、公文写作；按120分钟历史参照控制材料长度、作答字数和分段用时。活动通知作为默认公文题，历史文种只在明确标注的变式周轮换。让时政和本地动态进入客观题，并作为至少一道主观题的材料背景；材料使用公开信息改编并匿名化，不大段复制新闻或官方文件。
 
 2026年用户直接回忆优先用于当前主模板；2025年的判断题不再进入工作日正式题量，只保留在周日不超过15分钟的低频历史题型雷达。其他A级/B级历史题型可做独立变式卷；C1/C2级短论述、讲话稿、倡议书或判断题只放周日可选模块，并清楚标注证据和年份。
 

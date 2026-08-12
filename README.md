@@ -6,6 +6,7 @@
 
 - 工作日提高多选题比例，周五20题为14单选＋6多选；
 - 周六按2026用户回忆生成20道单选、10道多选、材料归纳与措施、论述题、公文写作完整训练卷，活动通知优先；
+- 周六按120分钟历史参照给出分段用时和适配篇幅，区分一般论述题与明确要求写文章的议论文；
 - 按可靠真题证据安排判断题、短论述、讲话稿等变式训练；
 - 每日检索四级官方时政，提炼考点并生成预测题；
 - 每周同时运行新增资料检索和历史年份回填，检查官方、公选王/公选网、中公、粉笔、华图、金标尺、163贵州人事等机构；
@@ -72,6 +73,7 @@ skills/qiandongnan-selection-study/
 │   ├── grading-and-corrections.md
 │   ├── historical-paper-monitor.md
 │   ├── runtime-state.md
+│   ├── saturday-paper-blueprint.md
 │   ├── study-cycle.md
 │   └── system-health.md
 └── state/（只读初始化模板）

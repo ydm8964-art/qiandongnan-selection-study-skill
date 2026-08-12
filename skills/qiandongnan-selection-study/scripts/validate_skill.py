@@ -19,6 +19,7 @@ REQUIRED_REFERENCES = {
     "grading-and-corrections.md",
     "historical-paper-monitor.md",
     "runtime-state.md",
+    "saturday-paper-blueprint.md",
     "study-cycle.md",
     "system-health.md",
 }
@@ -35,6 +36,20 @@ REQUIRED_STATE = {
 LINK_PATTERN = re.compile(r"\[[^\]]+\]\((?!https?://|#)([^)]+\.md)\)")
 QUESTION_ID_PATTERN = re.compile(r"^\|\s*(\d{8}-[A-Z]+(?:-[A-Z])?-\d{2})\s*\|")
 URL_PATTERN = re.compile(r"https?://[^\s|>)]+")
+
+REQUIRED_ACTIVE_PHRASES = {
+    "SKILL.md": ("20道单选、10道多选", "建议120分钟", "saturday-paper-blueprint.md"),
+    "references/daily-question-blueprint.md": ("周五 | 14 | 6 | 20",),
+    "references/grading-and-corrections.md": ("单选、多选题量与客观题分值来自用户对2026年考试的直接回忆", "合计 | 100"),
+    "references/saturday-paper-blueprint.md": ("700—1100字", "500—650字", "每4套中3套活动通知", "33个题号、34个作答小项"),
+}
+
+FORBIDDEN_ACTIVE_PHRASES = {
+    "除周四外默认约80%单选",
+    "默认建议180分钟",
+    "每两套至少1套活动通知",
+    "材料题、议论文、公文",
+}
 
 
 def parse_args() -> argparse.Namespace:
@@ -69,6 +84,25 @@ def check_skill(skill_dir: Path, errors: list[str], warnings: list[str]) -> None
         errors.append("缺少 reference: " + ", ".join(missing_refs))
     if missing_state:
         errors.append("缺少状态模板: " + ", ".join(missing_state))
+
+    for relative, phrases in REQUIRED_ACTIVE_PHRASES.items():
+        path = skill_dir / relative
+        if not path.is_file():
+            continue
+        active_text = path.read_text(encoding="utf-8")
+        for phrase in phrases:
+            if phrase not in active_text:
+                errors.append(f"{relative} 缺少主模板一致性标记: {phrase}")
+
+    active_files = [skill_md, *(reference_dir / name for name in REQUIRED_REFERENCES)]
+    for path in active_files:
+        if not path.is_file():
+            continue
+        active_text = path.read_text(encoding="utf-8")
+        for phrase in FORBIDDEN_ACTIVE_PHRASES:
+            if phrase in active_text:
+                source = path.relative_to(skill_dir)
+                errors.append(f"{source} 残留旧口径: {phrase}")
 
     for markdown_file in skill_dir.rglob("*.md"):
         markdown = markdown_file.read_text(encoding="utf-8")
