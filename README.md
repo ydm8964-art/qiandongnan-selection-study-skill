@@ -10,8 +10,15 @@
 - 每日检索四级官方时政，提炼考点并生成预测题；
 - 每周增量检索历年真题，按A—D级标注证据可信度；
 - 从州级机关综合管理视角训练，狭义基层治理原则上不超过客观题总量5%；
-- 支持批改、错因分类和1/3/7/14天间隔复习。
-- 使用工作区独立状态目录，更新或重装 Skill 不覆盖个人进度。
+- 支持批改、错因分类和1/3/7/14天间隔复习；
+- 固定100分训练模板和主观题分项评分标尺，减少不同 Agent 的评分漂移。
+- 支持 `!`/`?` 答题信心、分段用时和完成率分析。
+- 支持题目申诉、重新核验、作废重算和替代题，避免错误题污染进度。
+- 明确目标考试年度并锁定目标岗位公告，不用上一年度口径覆盖目标年度。
+- 维护二级知识覆盖矩阵，每月生成时政、知识、写作和用时综合复盘。
+- 支持接收真题图片、扫描件或PDF，脱敏后按证据等级更新卷型。
+- 支持“检查复习系统”只读检查状态、自动任务、重复题和待纠错事项。
+- 使用工作区独立状态目录，更新或重装 Skill 不覆盖个人进度；
 - 采用四周“覆盖—辨析—迁移—仿真”循环，避免每日训练随机漂移。
 
 本 Skill 只生成备考材料，不代表黔东南州官方考试大纲或命题意见。下一年度正式公告发布后，以官方公告和岗位附件为准。
@@ -51,12 +58,17 @@ skills/qiandongnan-selection-study/
 ├── agents/openai.yaml
 ├── references/
 │   ├── automation-setup.md
+│   ├── coverage-and-review.md
 │   ├── daily-current-affairs.md
 │   ├── exam-profile.md
+│   ├── grading-and-corrections.md
 │   ├── historical-paper-monitor.md
 │   ├── runtime-state.md
-│   └── study-cycle.md
+│   ├── study-cycle.md
+│   └── system-health.md
 └── state/（只读初始化模板）
+    ├── correction-log.md
+    ├── coverage-matrix.md
     ├── current-affairs-index.md
     ├── historical-paper-index.md
     ├── progress.md

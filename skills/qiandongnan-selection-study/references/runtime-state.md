@@ -9,7 +9,9 @@
 ├── progress.md
 ├── current-affairs-index.md
 ├── historical-paper-index.md
-└── question-index.md
+├── question-index.md
+├── coverage-matrix.md
+└── correction-log.md
 ```
 
 所有后续读写都使用这个运行状态目录。不要把个人成绩、错题或自动任务运行记录写回已安装技能目录，以免升级、重新安装或多 Agent 共用时覆盖数据。
@@ -41,5 +43,9 @@
 - `current-affairs-index.md`：已收录时政、来源、发布日期和复习计划；
 - `historical-paper-index.md`：真题线索、证据等级、卷型矩阵和知识频次；
 - `question-index.md`：最近题目的题型、知识点、核心事实和正确结论摘要，用于防止换皮重复。
+- `coverage-matrix.md`：二级考点覆盖、正确率、有把握正确率、依据版本和下次复习；
+- `correction-log.md`：题目申诉、复核结论、分数影响和替代题状态。
+
+题目被更正或作废时，先追加 `correction-log.md`，再对 `progress.md` 做最小可追溯修正；不得为了让汇总表整洁而删除原作答记录。目标考试年度首次写入后，只有用户明确改变目标或目标年度官方公告证明原记录有误时才修改，不能在自然年变化时自动顺延。
 
 状态文件不得保存账号令牌、身份证号、准考证号、私人联系方式、未公开单位材料或真实群众信息。
