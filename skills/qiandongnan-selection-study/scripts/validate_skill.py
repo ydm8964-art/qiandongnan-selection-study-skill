@@ -33,6 +33,8 @@ REQUIRED_STATE = {
     "question-index.md",
 }
 
+REQUIRED_SCRIPTS = {"validate_learning_pack.py", "validate_skill.py"}
+
 LINK_PATTERN = re.compile(r"\[[^\]]+\]\((?!https?://|#)([^)]+\.md)\)")
 QUESTION_ID_PATTERN = re.compile(r"^\|\s*(\d{8}-[A-Z]+(?:-[A-Z])?-\d{2})\s*\|")
 URL_PATTERN = re.compile(r"https?://[^\s|>)]+")
@@ -80,10 +82,13 @@ def check_skill(skill_dir: Path, errors: list[str], warnings: list[str]) -> None
     state_dir = skill_dir / "state"
     missing_refs = sorted(name for name in REQUIRED_REFERENCES if not (reference_dir / name).is_file())
     missing_state = sorted(name for name in REQUIRED_STATE if not (state_dir / name).is_file())
+    missing_scripts = sorted(name for name in REQUIRED_SCRIPTS if not (skill_dir / "scripts" / name).is_file())
     if missing_refs:
         errors.append("缺少 reference: " + ", ".join(missing_refs))
     if missing_state:
         errors.append("缺少状态模板: " + ", ".join(missing_state))
+    if missing_scripts:
+        errors.append("缺少校验脚本: " + ", ".join(missing_scripts))
 
     for relative, phrases in REQUIRED_ACTIVE_PHRASES.items():
         path = skill_dir / relative
